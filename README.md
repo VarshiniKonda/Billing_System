@@ -70,23 +70,6 @@ Open `http://127.0.0.1:5000` in a browser.
 ```powershell
 py -m unittest discover -s tests -v
 ```
-
-## Sample Calculation
-
-For a Notebook at ₹50 with quantity 3 and an 18% tax rate:
-
-- Subtotal: ₹150.00
-- Tax: ₹27.00
-- Grand Total: ₹177.00
-
-With a 10% discount:
-
-- Subtotal: ₹150.00
-- Discount: ₹15.00
-- Taxable Amount: ₹135.00
-- Tax: ₹24.30
-- Grand Total: ₹159.30
-
 ## Storage Note
 
 Billing history and inventory are maintained in application memory during the running Flask session. They reset when the server restarts. No database is used.
