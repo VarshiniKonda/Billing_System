@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found | Billing System{% endblock %}
+{% block page_title %}Page Not Found{% endblock %}
+{% block page_description %}The requested resource could not be found.{% endblock %}
+{% block content %}
+<section class="card empty-state">
+    <div class="empty-icon">404</div><h2>Bill or page not found</h2>
+    <p>The bill number may be invalid or history may have reset after a server restart.</p>
+    <a class="button primary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</section>
+{% endblock %}

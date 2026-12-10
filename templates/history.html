@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Billing History | Billing System{% endblock %}
+{% block page_title %}Billing History{% endblock %}
+{% block page_description %}Review all bills generated during this server session.{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="card-header"><div><h2>Generated Bills</h2><p>History resets when the Flask server restarts.</p></div>
+        <form method="GET" class="search-form"><input type="search" name="q" value="{{ query }}" placeholder="Customer name, phone, or bill number"><button class="button secondary" type="submit">Search</button></form>
+    </div>
+    {% if bills %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Bill Number</th><th>Customer</th><th>Date</th><th>Status</th><th>Grand Total</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for bill in bills %}
+                <tr>
+                    <td><strong>{{ bill.bill_number }}</strong></td>
+                    <td>{{ bill.customer_name }}<br><small>{{ bill.customer_phone }}</small></td>
+                    <td>{{ bill.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+                    <td><span class="badge {{ 'cancelled' if bill.cancelled else bill.payment_status.lower() }}">{{ 'Cancelled' if bill.cancelled else bill.payment_status }}</span></td>
+                    <td class="amount">₹{{ "%.2f"|format(bill.calculate_grand_total()) }}</td>
+                    <td><a class="text-link" href="{{ url_for('view_bill', bill_number=bill.bill_number) }}">View Bill</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="empty-icon">◷</div><h3>No history available</h3><p>Generated bills will appear here.</p></div>
+    {% endif %}
+</section>
+{% endblock %}

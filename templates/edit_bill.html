@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Edit Bill | Billing System{% endblock %}
+{% block page_title %}Edit Unpaid Bill{% endblock %}
+{% block page_description %}Update customer details, products, tax, or discount.{% endblock %}
+{% block content %}
+<form method="POST" action="{{ url_for('update_bill', bill_number=bill.bill_number) }}" id="bill-form">
+    <section class="card">
+        <div class="card-header"><div><h2>Customer Details</h2></div></div>
+        <div class="form-grid">
+            <label>Customer Name<input type="text" name="customer_name" value="{{ bill.customer_name }}" required></label>
+            <label>Phone Number<input type="tel" name="customer_phone" value="{{ bill.customer_phone }}" pattern="[0-9+() -]{7,20}" required></label>
+        </div>
+    </section>
+    <section class="card">
+        <div class="card-header"><div><h2>Products</h2></div></div>
+        <div class="product-list" id="product-list">
+            {% for product in bill.products %}
+            <div class="product-row">
+                <label>Inventory Product
+                    <select name="product_id" class="inventory-select">
+                        <option value="">Manual / No stock</option>
+                        {% for item in inventory %}<option value="{{ item.product_id }}" data-name="{{ item.name }}" data-price="{{ item.price }}" data-stock="{{ item.stock }}" {{ 'selected' if item.product_id == product.product_id }}>{{ item.name }} (Stock: {{ item.stock }})</option>{% endfor %}
+                    </select>
+                </label>
+                <label>Product Name<input type="text" name="product_name" value="{{ product.name }}" required></label>
+                <label>Price (₹)<input type="number" name="product_price" min="0.01" step="0.01" value="{{ product.price }}" required></label>
+                <label>Quantity<input type="number" name="product_quantity" min="1" step="1" value="{{ product.quantity }}" required></label>
+                <button type="button" class="remove-button" aria-label="Remove product" {{ 'disabled' if bill.products|length == 1 }}>×</button>
+            </div>
+            {% endfor %}
+        </div>
+        <button type="button" class="button secondary" id="add-product">＋ Add Another Product</button>
+    </section>
+    <section class="billing-layout">
+        <div class="card">
+            <h2>Tax and Discount</h2>
+            <label>Tax Percentage (%)<input type="number" name="tax_rate" id="tax-rate" min="0" step="0.01" value="{{ bill.tax_rate }}" required></label>
+            <label>Discount Type<select name="discount_type" id="discount-type"><option value="none" {{ 'selected' if bill.discount_type == 'none' }}>No Discount</option><option value="percentage" {{ 'selected' if bill.discount_type == 'percentage' }}>Percentage</option><option value="fixed" {{ 'selected' if bill.discount_type == 'fixed' }}>Fixed Amount</option></select></label>
+            <label>Discount Value<input type="number" name="discount_value" id="discount-value" min="0" step="0.01" value="{{ bill.discount_value }}" required></label>
+        </div>
+        <aside class="card preview-card">
+            <h2>Bill Preview</h2>
+            <dl>
+                <div><dt>Subtotal</dt><dd id="preview-subtotal">₹0.00</dd></div>
+                <div><dt>Discount</dt><dd id="preview-discount">₹0.00</dd></div>
+                <div><dt>Taxable Amount</dt><dd id="preview-taxable">₹0.00</dd></div>
+                <div><dt>Tax (<span id="preview-tax-rate">{{ bill.tax_rate }}</span>%)</dt><dd id="preview-tax">₹0.00</dd></div>
+                <div class="grand"><dt>Grand Total</dt><dd id="preview-grand">₹0.00</dd></div>
+            </dl>
+            <button type="submit" class="button primary full">Save Bill Changes</button>
+        </aside>
+    </section>
+</form>
+{% endblock %}

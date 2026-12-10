@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Billing System{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_description %}A live overview of your billing activity.{% endblock %}
+{% block content %}
+<section class="summary-grid">
+    <article class="summary-card"><span>Total Bills Generated</span><strong>{{ summary.total_bills }}</strong></article>
+    <article class="summary-card"><span>Total Sales</span><strong>₹{{ "%.2f"|format(summary.total_sales) }}</strong></article>
+    <article class="summary-card"><span>Total Products Billed</span><strong>{{ summary.total_products }}</strong></article>
+    <article class="summary-card"><span>Latest Bill Amount</span><strong>₹{{ "%.2f"|format(summary.latest_amount) }}</strong></article>
+    <article class="summary-card"><span>Paid Amount</span><strong>₹{{ "%.2f"|format(summary.paid_amount) }}</strong></article>
+    <article class="summary-card"><span>Pending Amount</span><strong>₹{{ "%.2f"|format(summary.pending_amount) }}</strong></article>
+    <article class="summary-card"><span>Paid / Unpaid Bills</span><strong>{{ summary.paid_bills }} / {{ summary.unpaid_bills }}</strong></article>
+    <article class="summary-card"><span>Cancelled Bills</span><strong>{{ summary.cancelled_bills }}</strong></article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="card">
+        <div class="card-header"><div><h2>Today’s Billing Summary</h2><p>Calculated using the original bill creation date.</p></div></div>
+        <div class="mini-grid">
+            <div><span>Bills Created</span><strong>{{ daily.total_bills }}</strong></div>
+            <div><span>Sales</span><strong>₹{{ "%.2f"|format(daily.total_sales) }}</strong></div>
+            <div><span>Collected</span><strong>₹{{ "%.2f"|format(daily.collected) }}</strong></div>
+            <div><span>Pending</span><strong>₹{{ "%.2f"|format(daily.pending) }}</strong></div>
+        </div>
+    </article>
+    <article class="card">
+        <div class="card-header"><div><h2>Low Stock Alerts</h2><p>Products at or below their threshold.</p></div></div>
+        {% if low_stock %}
+        <ul class="alert-list">{% for item in low_stock %}<li><strong>{{ item.name }}</strong><span>{{ item.stock }} remaining</span></li>{% endfor %}</ul>
+        {% else %}<p class="muted">No low-stock products.</p>{% endif %}
+    </article>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <div><h2>Recent Bills</h2><p>Your five latest generated invoices.</p></div>
+        <a class="button primary" href="{{ url_for('create_bill') }}">＋ Create New Bill</a>
+    </div>
+    {% if recent_bills %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Bill Number</th><th>Customer</th><th>Date</th><th>Status</th><th>Grand Total</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for bill in recent_bills %}
+                <tr>
+                    <td><strong>{{ bill.bill_number }}</strong></td>
+                    <td>{{ bill.customer_name }}<br><small>{{ bill.customer_phone }}</small></td>
+                    <td>{{ bill.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+                    <td><span class="badge {{ 'cancelled' if bill.cancelled else bill.payment_status.lower() }}">{{ 'Cancelled' if bill.cancelled else bill.payment_status }}</span></td>
+                    <td class="amount">₹{{ "%.2f"|format(bill.calculate_grand_total()) }}</td>
+                    <td><a class="text-link" href="{{ url_for('view_bill', bill_number=bill.bill_number) }}">View Bill</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">▤</div><h3>No bills yet</h3>
+        <p>Create your first bill to see dashboard data here.</p>
+        <a class="button primary" href="{{ url_for('create_bill') }}">Create Your First Bill</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

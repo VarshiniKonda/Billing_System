@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Billing System{% endblock %}</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="{{ url_for('dashboard') }}">
+                <span class="brand-mark">B</span>
+                <span>Billing System</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a class="{{ 'active' if active_page == 'dashboard' }}" href="{{ url_for('dashboard') }}"><span>▦</span> Dashboard</a>
+                <a class="{{ 'active' if active_page == 'create' }}" href="{{ url_for('create_bill') }}"><span>＋</span> Create New Bill</a>
+                <a class="{{ 'active' if active_page == 'products' }}" href="{{ url_for('products') }}"><span>▤</span> Products</a>
+                <a class="{{ 'active' if active_page == 'history' }}" href="{{ url_for('history') }}"><span>◷</span> Billing History</a>
+                <a class="{{ 'active' if active_page == 'customers' }}" href="{{ url_for('customers') }}"><span>◎</span> Customers</a>
+                <a class="{{ 'active' if active_page == 'summary' }}" href="{{ url_for('daily_summary') }}"><span>▧</span> Daily Summary</a>
+                <a class="{{ 'active' if active_page == 'reports' }}" href="{{ url_for('reports') }}"><span>↗</span> Reports</a>
+                <a class="{{ 'active' if active_page == 'about' }}" href="{{ url_for('about') }}"><span>ⓘ</span> About Project</a>
+            </nav>
+            <div class="sidebar-footer">Week 3 OOP Mini Project</div>
+        </aside>
+        <div class="page">
+            <header class="topbar">
+                <button class="menu-button" id="menu-button" aria-label="Toggle navigation">☰</button>
+                <div>
+                    <h1>{% block page_title %}Billing System{% endblock %}</h1>
+                    <p>{% block page_description %}{% endblock %}</p>
+                </div>
+                <div class="date-badge" id="current-date"></div>
+            </header>
+            <main>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-list" aria-live="polite">
+                            {% for category, message in messages %}
+                                <div class="flash {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "B Billing System" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: B
+      - generic [ref=e6]: Billing System
+    - navigation "Main navigation" [ref=e7]:
+      - link "▦ Dashboard" [ref=e8] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e9]: ▦
+        - text: Dashboard
+      - link "＋ Create New Bill" [ref=e10] [cursor=pointer]:
+        - /url: /create-bill
+        - generic [ref=e11]: ＋
+        - text: Create New Bill
+      - link "◷ Billing History" [ref=e12] [cursor=pointer]:
+        - /url: /history
+        - generic [ref=e13]: ◷
+        - text: Billing History
+      - link "ⓘ About Project" [ref=e14] [cursor=pointer]:
+        - /url: /about
+        - generic [ref=e15]: ⓘ
+        - text: About Project
+    - generic [ref=e16]: Week 3 OOP Mini Project
+  - generic [ref=e17]:
+    - banner [ref=e18]:
+      - generic [ref=e19]:
+        - heading "Dashboard" [level=1] [ref=e20]
+        - paragraph [ref=e21]: A live overview of your billing activity.
+      - generic [ref=e22]: 10 Dec 2026
+    - main [ref=e23]:
+      - generic [ref=e24]:
+        - article [ref=e25]:
+          - generic [ref=e26]: Total Bills Generated
+          - strong [ref=e27]: "0"
+        - article [ref=e28]:
+          - generic [ref=e29]: Total Sales
+          - strong [ref=e30]: ₹0.00
+        - article [ref=e31]:
+          - generic [ref=e32]: Total Products Billed
+          - strong [ref=e33]: "0"
+        - article [ref=e34]:
+          - generic [ref=e35]: Latest Bill Amount
+          - strong [ref=e36]: ₹0.00
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - heading "Recent Bills" [level=2] [ref=e40]
+            - paragraph [ref=e41]: Your five latest generated invoices.
+          - link "＋ Create New Bill" [ref=e42] [cursor=pointer]:
+            - /url: /create-bill
+        - generic [ref=e43]:
+          - generic [ref=e44]: ▤
+          - heading "No bills yet" [level=3] [ref=e45]
+          - paragraph [ref=e46]: Create your first bill to see dashboard data here.
+          - link "Create Your First Bill" [ref=e47] [cursor=pointer]:
+            - /url: /create-bill

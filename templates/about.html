@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}About Project | Billing System{% endblock %}
+{% block page_title %}About Project{% endblock %}
+{% block page_description %}Week 3 OOP Mini Project overview.{% endblock %}
+{% block content %}
+<section class="card about-card">
+    <p class="eyebrow">WEEK 3 MINI PROJECT</p>
+    <h2>Billing System</h2>
+    <p>A browser-based retail billing application built to demonstrate practical Object-Oriented Programming with Python and Flask.</p>
+    <h3>Objective</h3>
+    <p>Manage inventory and customers, create bills with discounts and payments, edit or cancel unpaid bills, and review daily and sales reports during the running session.</p>
+    <h3>Technologies Used</h3>
+    <div class="tag-list"><span>Python 3</span><span>Flask</span><span>Jinja2</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Decimal</span><span>unittest</span></div>
+    <h3>OOP Concepts Demonstrated</h3>
+    <ul><li><strong>Classes and objects:</strong> Product, InventoryProduct, and Bill represent real billing entities.</li><li><strong>Encapsulation:</strong> Validation and calculations are contained within each class.</li><li><strong>Object interaction:</strong> A Bill stores and calculates from actual Product objects.</li><li><strong>Methods and representations:</strong> Classes provide clear calculation and display methods.</li></ul>
+    <h3>Calculation Logic</h3>
+    <p><code>Subtotal = Sum of (Product Price × Quantity)</code></p>
+    <p><code>Discount = Percentage or fixed amount, never above the subtotal</code></p>
+    <p><code>Taxable Amount = Subtotal - Discount</code></p>
+    <p><code>Tax Amount = Taxable Amount × Tax Rate / 100</code></p>
+    <p><code>Grand Total = Taxable Amount + Tax Amount</code></p>
+    <p>All monetary calculations use Python's <code>Decimal</code> module and are rounded to two decimal places.</p>
+</section>
+{% endblock %}

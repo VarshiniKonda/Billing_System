@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Customers | Billing System{% endblock %}
+{% block page_title %}Customer Management{% endblock %}
+{% block page_description %}Search customers and review their billing history.{% endblock %}
+{% block content %}
+<section class="card">
+    <div class="card-header"><div><h2>Customers</h2></div><form method="GET" class="search-form"><input type="search" name="q" value="{{ query }}" placeholder="Search name or phone"><button class="button secondary">Search</button></form></div>
+    {% if customers %}
+    <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Bills</th><th>Billing History</th></tr></thead><tbody>
+        {% for customer in customers %}
+        <tr><td><strong>{{ customer.name }}</strong></td><td>{{ customer.phone }}</td><td>{{ customer.bills|length }}</td><td>{% for bill in customer.bills|reverse %}<a class="text-link" href="{{ url_for('view_bill', bill_number=bill.bill_number) }}">{{ bill.bill_number }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+        {% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty-state"><h3>No customers found</h3></div>{% endif %}
+</section>
+{% endblock %}

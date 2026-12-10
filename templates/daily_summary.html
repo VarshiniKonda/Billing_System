@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Daily Summary | Billing System{% endblock %}
+{% block page_title %}Daily Billing Summary{% endblock %}
+{% block page_description %}View billing details for any selected date.{% endblock %}
+{% block content %}
+<section class="card">
+    <form method="GET" class="search-form"><label>Select Date<input type="date" name="date" value="{{ selected_date.isoformat() }}" required></label><button class="button primary" type="submit">View Summary</button></form>
+</section>
+<section class="summary-grid">
+    <article class="summary-card"><span>Total Bills Created</span><strong>{{ summary.total_bills }}</strong></article>
+    <article class="summary-card"><span>Paid Bills</span><strong>{{ summary.paid_bills }}</strong></article>
+    <article class="summary-card"><span>Unpaid Bills</span><strong>{{ summary.unpaid_bills }}</strong></article>
+    <article class="summary-card"><span>Cancelled Bills</span><strong>{{ summary.cancelled_bills }}</strong></article>
+    <article class="summary-card"><span>Total Sales</span><strong>₹{{ "%.2f"|format(summary.total_sales) }}</strong></article>
+    <article class="summary-card"><span>Amount Collected</span><strong>₹{{ "%.2f"|format(summary.collected) }}</strong></article>
+    <article class="summary-card"><span>Pending Amount</span><strong>₹{{ "%.2f"|format(summary.pending) }}</strong></article>
+    <article class="summary-card"><span>Products Sold</span><strong>{{ summary.products_sold }}</strong></article>
+</section>
+<section class="card">
+    <h2>Bills for {{ selected_date.strftime('%d %b %Y') }}</h2>
+    {% if bills %}<div class="table-wrap"><table><thead><tr><th>Bill</th><th>Customer</th><th>Status</th><th>Total</th><th>Action</th></tr></thead><tbody>{% for bill in bills %}<tr><td>{{ bill.bill_number }}</td><td>{{ bill.customer_name }}</td><td><span class="badge {{ 'cancelled' if bill.cancelled else bill.payment_status.lower() }}">{{ 'Cancelled' if bill.cancelled else bill.payment_status }}</span></td><td>₹{{ "%.2f"|format(bill.calculate_grand_total()) }}</td><td><a class="text-link" href="{{ url_for('view_bill', bill_number=bill.bill_number) }}">View</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>No bills for this date</h3></div>{% endif %}
+</section>
+{% endblock %}

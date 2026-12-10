@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ bill.bill_number }} | Billing System{% endblock %}
+{% block page_title %}Invoice{% endblock %}
+{% block page_description %}Generated bill details.{% endblock %}
+{% block content %}
+<div class="invoice-actions no-print">
+    <button type="button" class="button primary" onclick="window.print()">🖨 Print Bill</button>
+    <a class="button secondary" href="{{ url_for('create_bill') }}">Create Another Bill</a>
+    <a class="button secondary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    {% if bill.payment_status == 'Unpaid' and not bill.cancelled %}
+    <form method="POST" action="{{ url_for('mark_paid', bill_number=bill.bill_number) }}" class="inline-form">
+        <select name="payment_method" required><option value="">Payment method</option><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select>
+        <button class="button primary" type="submit">Mark as Paid</button>
+    </form>
+    {% endif %}
+    {% if bill.payment_status == 'Unpaid' and not bill.cancelled %}
+    <a class="button secondary" href="{{ url_for('edit_bill', bill_number=bill.bill_number) }}">Edit Bill</a>
+    {% endif %}
+    {% if not bill.cancelled %}
+    <form method="POST" action="{{ url_for('cancel_bill', bill_number=bill.bill_number) }}" class="inline-form confirm-form" data-confirm="Cancel this bill and restore stock?"><button class="button danger" type="submit">Cancel Bill</button></form>
+    {% endif %}
+    <form method="POST" action="{{ url_for('delete_bill', bill_number=bill.bill_number) }}" class="inline-form confirm-form" data-confirm="Delete this bill permanently?"><button class="button danger" type="submit">Delete Bill</button></form>
+</div>
+<article class="invoice-card" id="invoice">
+    <div class="invoice-header">
+        <div><p class="eyebrow">PROFESSIONAL RETAIL BILLING</p><h2>Billing System</h2></div>
+        <div class="invoice-meta"><strong>{{ bill.bill_number }}</strong><span>{{ bill.created_at.strftime('%d %b %Y, %I:%M %p') }}</span></div>
+    </div>
+    <div class="customer-strip">
+        <div><span>Customer</span><strong>{{ bill.customer_name }}</strong></div>
+        <div><span>Phone</span><strong>{{ bill.customer_phone }}</strong></div>
+        <div><span>Status</span><strong><span class="badge {{ 'cancelled' if bill.cancelled else bill.payment_status.lower() }}">{{ 'Cancelled' if bill.cancelled else bill.payment_status }}</span></strong></div>
+        {% if bill.payment_status == 'Paid' %}<div><span>Payment Method</span><strong>{{ bill.payment_method }}</strong></div>{% endif %}
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>S.No</th><th>Product Name</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+            <tbody>
+            {% for product in bill.products %}
+                <tr><td>{{ loop.index }}</td><td>{{ product.name }}</td><td>₹{{ "%.2f"|format(product.price) }}</td><td>{{ product.quantity }}</td><td>₹{{ "%.2f"|format(product.calculate_subtotal()) }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="invoice-totals">
+        <dl>
+            <div><dt>Subtotal</dt><dd>₹{{ "%.2f"|format(bill.calculate_subtotal()) }}</dd></div>
+            <div><dt>Discount ({{ bill.discount_type }})</dt><dd>- ₹{{ "%.2f"|format(bill.calculate_discount()) }}</dd></div>
+            <div><dt>Taxable Amount</dt><dd>₹{{ "%.2f"|format(bill.calculate_taxable_amount()) }}</dd></div>
+            <div><dt>Tax Rate</dt><dd>{{ "%.2f"|format(bill.tax_rate) }}%</dd></div>
+            <div><dt>Tax Amount</dt><dd>₹{{ "%.2f"|format(bill.calculate_tax()) }}</dd></div>
+            <div class="grand"><dt>Grand Total</dt><dd>₹{{ "%.2f"|format(bill.calculate_grand_total()) }}</dd></div>
+        </dl>
+    </div>
+    <footer class="invoice-footer">Thank you for your business.</footer>
+</article>
+{% endblock %}

@@ -1,0 +1,56 @@
+- generic [ref=f3e2]:
+  - complementary [ref=f3e3]:
+    - link "B Billing System" [ref=f3e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f3e5]: B
+      - generic [ref=f3e6]: Billing System
+    - navigation "Main navigation" [ref=f3e7]:
+      - link "▦ Dashboard" [ref=f3e8] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e9]: ▦
+        - text: Dashboard
+      - link "＋ Create New Bill" [ref=f3e10] [cursor=pointer]:
+        - /url: /create-bill
+        - generic [ref=f3e11]: ＋
+        - text: Create New Bill
+      - link "◷ Billing History" [ref=f3e12] [cursor=pointer]:
+        - /url: /history
+        - generic [ref=f3e13]: ◷
+        - text: Billing History
+      - link "ⓘ About Project" [ref=f3e14] [cursor=pointer]:
+        - /url: /about
+        - generic [ref=f3e15]: ⓘ
+        - text: About Project
+    - generic [ref=f3e16]: Week 3 OOP Mini Project
+  - generic [ref=f3e17]:
+    - banner [ref=f3e18]:
+      - button "Toggle navigation" [ref=f3e19]: ☰
+      - heading "Billing History" [level=1] [ref=f3e21]
+      - generic [ref=f3e22]: 10 Dec 2026
+    - main [ref=f3e23]:
+      - generic [ref=f3e24]:
+        - generic [ref=f3e26]:
+          - heading "Generated Bills" [level=2] [ref=f3e27]
+          - paragraph [ref=f3e28]: History resets when the Flask server restarts.
+        - table [ref=f3e30]:
+          - rowgroup [ref=f3e31]:
+            - row [ref=f3e32]:
+              - columnheader "Bill Number" [ref=f3e33]
+              - columnheader "Date" [ref=f3e34]
+              - columnheader "Products" [ref=f3e35]
+              - columnheader "Subtotal" [ref=f3e36]
+              - columnheader "Tax" [ref=f3e37]
+              - columnheader "Grand Total" [ref=f3e38]
+              - columnheader "Action" [ref=f3e39]
+          - rowgroup [ref=f3e40]:
+            - row [ref=f3e41]:
+              - cell [ref=f3e42]:
+                - strong [ref=f3e43]: BILL-20261210-B6779ACD
+              - cell "10 Dec 2026, 03:22 PM" [ref=f3e44]
+              - cell "2" [ref=f3e45]
+              - cell "₹170.00" [ref=f3e46]
+              - cell "₹30.60" [ref=f3e47]
+              - cell "₹200.60" [ref=f3e48]
+              - cell [ref=f3e49]:
+                - link "View Bill" [ref=f3e50] [cursor=pointer]:
+                  - /url: /bill/BILL-20261210-B6779ACD
